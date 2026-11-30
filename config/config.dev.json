@@ -1,0 +1,46 @@
+{
+  "db": {
+    "host": "127.0.0.1",
+    "port": 5434,
+    "user": "postgres",
+    "password": "password",
+    "name": "auth_service_test",
+    "sslmode": "disable"
+  },
+  "server": {
+    "listen_addr": "127.0.0.1:8080"
+  },
+  "jwt": {
+    "issuer": "auth-service",
+    "audience": "api-gateway",
+    "access_token_ttl_seconds": 600,
+    "refresh_token_ttl_seconds": 1209600,
+    "active_kid": "v1",
+    "private_key_path": "keys/ed25519_v1_private.pem",
+    "public_keys": {
+      "v1": "keys/ed25519_v1_public.pem"
+    }
+  },
+  "argon2": {
+    "memory_kib": 19456,
+    "iterations": 2,
+    "parallelism": 1,
+    "salt_length": 16,
+    "key_length": 32,
+    "max_concurrent_verifications": 4
+  },
+  "proxy": {
+    "upstream_url": "http://127.0.0.1:8000"
+  },
+  "cors": {
+    "enabled": true,
+    "allowed_origins": [
+      "http://localhost:5173"
+    ],
+    "allowed_headers": [
+      "Authorization",
+      "Content-Type"
+    ],
+    "allow_credentials": true
+  }
+}

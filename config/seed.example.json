@@ -1,0 +1,37 @@
+{
+  "permissions": [
+    { "method": "GET", "route_pattern": "/api/users" },
+    { "method": "POST", "route_pattern": "/api/users" },
+    { "method": "GET", "route_pattern": "/api/users/{id}" },
+    { "method": "PUT", "route_pattern": "/api/users/{id}" },
+    { "method": "DELETE", "route_pattern": "/api/users/{id}" }
+  ],
+  "roles": [
+    {
+      "name": "viewer",
+      "permissions": [
+        "GET:/api/users",
+        "GET:/api/users/{id}"
+      ]
+    },
+    {
+      "name": "editor",
+      "permissions": [
+        "GET:/api/users",
+        "POST:/api/users",
+        "GET:/api/users/{id}",
+        "PUT:/api/users/{id}"
+      ]
+    },
+    {
+      "name": "manager",
+      "permissions": [
+        "GET:/api/users",
+        "POST:/api/users",
+        "GET:/api/users/{id}",
+        "PUT:/api/users/{id}",
+        "DELETE:/api/users/{id}"
+      ]
+    }
+  ]
+}
